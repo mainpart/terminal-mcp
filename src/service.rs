@@ -465,20 +465,12 @@ impl TerminalService {
 #[tool_handler]
 impl ServerHandler for TerminalService {
     fn get_info(&self) -> ServerInfo {
-        ServerInfo {
-            protocol_version: ProtocolVersion::V_2024_11_05,
-            capabilities: ServerCapabilities::builder()
+        ServerInfo::new(
+            ServerCapabilities::builder()
                 .enable_tools()
                 .build(),
-            server_info: Implementation {
-                name: "terminal-mcp".to_string(),
-                version: "0.1.0".to_string(),
-                title: None,
-                icons: None,
-                website_url: None,
-            },
-            instructions: Some("This server provides terminal session management. Create sessions with specific commands (bash, ssh, python, etc.), execute commands, read output, and send control characters. All operations require a session_name parameter.".to_string()),
-        }
+        )
+        .with_instructions("This server provides terminal session management. Create sessions with specific commands (bash, ssh, python, etc.), execute commands, read output, and send control characters. All operations require a session_name parameter.")
     }
 
     async fn initialize(
